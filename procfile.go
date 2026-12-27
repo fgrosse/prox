@@ -18,7 +18,8 @@ func ParseProcFile(reader io.Reader, env Environment) ([]Process, error) {
 	var processes []Process
 	var i int
 	for s.Scan() {
-		line, i := strings.TrimSpace(s.Text()), i+1
+		i++
+		line := strings.TrimSpace(s.Text())
 		if line == "" || line[0] == '#' {
 			continue
 		}

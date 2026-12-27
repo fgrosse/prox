@@ -10,6 +10,13 @@ import (
 )
 
 var _ = Describe("ParseProcFile", func() {
+	It("should report the physical line number of invalid entries", func() {
+		content := "# comment\n\nweb: echo hello\nworker: echo hi\ninvalid"
+		processes, err := ParseProcFile(strings.NewReader(content), Environment{})
+		Expect(err).To(MatchError("invalid Procfile format at line 5: invalid"))
+		Expect(processes).To(HaveLen(2))
+	})
+
 	Describe("simple Procfile", func() {
 		content := `
 			redis: bin/redis-server conf/redis.conf
